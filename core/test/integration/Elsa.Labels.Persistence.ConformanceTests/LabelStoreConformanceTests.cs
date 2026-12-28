@@ -139,7 +139,9 @@ public abstract class LabelStoreConformanceTests
         await SeedMixedLabelsAsync(scenario);
         await SeedMixedAssociationsAsync(scenario);
 
-        var listed = (await scenario.Labels.ListAsync()).Items.ToList();
+        var listedPage = await scenario.Labels.ListAsync();
+        var listed = listedPage.Items.ToList();
+        Assert.Equal(2, listedPage.TotalCount);
         Assert.Equal(2, listed.Count);
         Assert.Contains(listed, x => x.Id == "label-a");
         Assert.Contains(listed, x => x.Id == "label-star");
